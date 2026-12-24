@@ -2,7 +2,6 @@ package com.example.recentreleasesamplse
 
 //import androidx.compose.material3.FlexibleBottomAppBar
 import android.app.Activity
-import android.app.NotificationManager
 import android.app.StatusBarManager
 import android.content.ComponentName
 import android.content.Context
@@ -30,36 +29,47 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.text.selection.rememberSelectionState
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.core.graphics.drawable.IconCompat
 import androidx.photopicker.compose.ExperimentalPhotoPickerComposeApi
 import com.example.recentreleasesamplse.ui.theme.RecentReleaseSamplseTheme
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
@@ -85,14 +95,51 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             RecentReleaseSamplseTheme {
-                LocalContext.current
 
-                val notificationManager =
-                    LocalContext.current.getSystemService(NOTIFICATION_SERVICE) as NotificationManager
-                LiveUpdatesNotificationManager.initialize(
-                    LocalContext.current.applicationContext,
-                    notificationManager
-                )
+                //Prev()
+                Column(
+                    modifier = Modifier
+                        .safeDrawingPadding()
+                        .padding(top = 16.dp)
+                ) {
+//                    LegacyGoogleWebScreen()
+                    WebScreen()
+
+                }
+                /* Column(modifier = Modifier
+                     .fillMaxSize()
+                     .padding(16.dp)) {
+                     Text("Explore Feed", style = MaterialTheme.typography.headlineMedium)
+
+                     // Renders as a resting, pill-shaped card on your page layout
+                     AppDesignSystemSearchBar(
+                         mode = SearchBarMode.InlineCard,
+                         recentSearches = listOf("Recent Search 1", "Recent Search 2", "Recent Search 3"),
+                         searchResults = listOf("Search Result 1", "Search Result 2", "Search Result 3"),
+                         onSearchAction = { }
+                     )
+                 }*/
+
+//                FullScreenSearchBarScaffoldSample()
+                /*  M3ExpandedSearchBarScreen(
+                      recentSearches = listOf("Recent Search 1", "Recent Search 2", "Recent Search 3"),
+                      searchResults = listOf("Search Result 1", "Search Result 2", "Search Result 3"),
+                      onSearchAction = {}
+                  )*/
+                /*   M3FloatingSearchBarScreen(   recentSearches = listOf("Recent Search 1", "Recent Search 2", "Recent Search 3"),
+                       searchResults = listOf("Search Result 1", "Search Result 2", "Search Result 3"),
+                       onSearchAction = {})*/
+                // TODO Dp.Unspecfied bug
+                // ParentScreen()
+//                ParentProfileScreen()
+                /* LocalContext.current
+
+                 val notificationManager =
+                     LocalContext.current.getSystemService(NOTIFICATION_SERVICE) as NotificationManager
+                 LiveUpdatesNotificationManager.initialize(
+                     LocalContext.current.applicationContext,
+                     notificationManager
+                 )*/
 
 
                 /*    Scaffold(
@@ -100,7 +147,7 @@ class MainActivity : ComponentActivity() {
                             //.fillMaxSize()
                             .safeDrawingPadding()
                     ) { innerPadding ->*/
-                Column(
+                /*Column(
                     verticalArrangement = Arrangement.Center,
                     horizontalAlignment = Alignment.CenterHorizontally,
                     modifier = Modifier
@@ -109,17 +156,19 @@ class MainActivity : ComponentActivity() {
                 ) {
 //                        ContactPickerDemo()
                     Spacer(modifier = Modifier.height(64.dp))
-                    Text(
-                        "Find food nearby: To discover hidden gems, " +
-                                "view top-rated spots in your neighborhood, " +
-                                "and get walking directions to dinner, " +
-                                "please grant location access."
-                    )
-                    Spacer(modifier = Modifier.height(32.dp))
-                    LocationPermissionScreen({}) {}
-                    //ProgrammaticSelectionExample()
+//                    DemoScreen()
+                    CardSample()*/
+                /* Text(
+                     "Find food nearby: To discover hidden gems, " +
+                             "view top-rated spots in your neighborhood, " +
+                             "and get walking directions to dinner, " +
+                             "please grant location access."
+                 )
+                 Spacer(modifier = Modifier.height(32.dp))
+                 LocationPermissionScreen({}) {}
+                 *///ProgrammaticSelectionExample()
 //                        FlexBoxFlexDemo()
-                }
+                //  }
 
                 // }
             }
@@ -390,4 +439,95 @@ fun ProgrammaticSelectionExample() {
 
         Text(text = "Selected text: ${selectionState.getSelectableTexts()}")
     }
+}
+
+
+//@NonSkippableComposable
+@Composable
+fun MyComponent(
+    modifier: Modifier = Modifier,
+    size: Dp = Dp.Unspecified // Looks like a standard, harmless default...
+) {
+    // Track how many times this component actually executes
+    SideEffect {
+        Log.d("MyComponent", "MyComponent recomposed!")
+    }
+
+    Box(
+        modifier = modifier
+            .then(
+                if (size != Dp.Unspecified) Modifier.size(size)
+                else Modifier
+                    .clip(CircleShape)
+                    .background(Color.Red)
+                    .size(48.dp)
+            )
+    )
+
+}
+
+
+@Composable
+fun ParentScreen() {
+    var tick by remember { mutableIntStateOf(0) }
+
+    LaunchedEffect(Unit) {
+        while (true) {
+            delay(1000)
+            tick++ // Driven by an unrelated state tick
+        }
+    }
+
+    Column(
+        modifier = Modifier.fillMaxSize(),
+        verticalArrangement = Arrangement.Center,
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        Button(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(32.dp),
+            onClick = { tick++ }
+        ) {
+            Log.d("ComposeTracker", "ParentScreen: buttonScoped!")
+            Row {
+                Text(
+                    "Tick##: $tick",
+                    style = MaterialTheme.typography.headlineLarge
+                )
+                Spacer(modifier = Modifier.size(10.dp, 10.dp))
+                // 🌟 THE CRUCIAL CHANGE:
+                // Wrapping the sentinel token inside a 'remember' block forces the
+                // compiler to perform a structural check (.equals()) at runtime on every tick.
+                val dynamicSize = remember(tick) { Dp.Unspecified }
+                MyComponent(size = dynamicSize)
+                Spacer(modifier = Modifier.size(4.dp))
+                MyComponent(size = Dp.Unspecified)
+            }
+        }
+    }
+}
+
+@Composable
+fun Prev(modifier: Modifier = Modifier) {
+
+    Scaffold(
+        topBar = {
+            // Renders smoothly directly at the top app bar area layout slot
+            AppDesignSystemSearchBar(
+                mode = SearchBarMode.Toolbar,
+                recentSearches = listOf("Recent Search 1", "Recent Search 2", "Recent Search 3"),
+                searchResults = listOf("Search Result 1", "Search Result 2", "Search Result 3"),
+                onSearchAction = { },
+                navigationIcon = {
+                    IconButton(onClick = { /* Open drawer */ }) {
+                        Icon(Icons.Default.Menu, contentDescription = "Menu")
+                    }
+                }
+            )
+        }
+    ) { padding ->
+        Box(modifier = Modifier.padding(padding)) { /* Main Content */ }
+    }
+
 }

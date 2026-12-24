@@ -1,7 +1,9 @@
+/*
 
 package com.example.recentreleasesamplse
 
 
+*/
 /*
  * Copyright 2025 The Android Open Source Project
  *
@@ -16,7 +18,8 @@ package com.example.recentreleasesamplse
  * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
  * See the License for the specific language governing permissions and
  * limitations under the License.
- */
+ *//*
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
@@ -329,3 +332,4 @@ private fun randomColor(): Color {
     val random = Random.Default
     return Color(red = random.nextInt(256), green = random.nextInt(256), blue = random.nextInt(256))
 }
+*/

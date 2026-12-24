@@ -1,28 +1,28 @@
 [versions]
-agp = "9.2.0"
-kotlin = "2.4.10"
-coreKtx = "1.18.0"
+agp = "9.2.1"
+kotlin = "2.4.21"
+coreKtx = "1.19.1"
 junit = "4.13.2"
 junitVersion = "1.3.0"
-espressoCore = "3.5.1"
-lifecycleRuntimeKtx = "2.10.0"
+espressoCore = "3.7.0"
+lifecycleRuntimeKtx = "2.11.1"
 activityCompose = "1.13.0"
-composeBom = "2026.08.00"
-lifecycleViewmodelCompose = "2.10.0"
-material3Android = "1.5.0-alpha16"
+composeBom = "2026.11.01"
+lifecycleViewmodelCompose = "2.11.1"
+material3Android = "1.5.0"
 materialIconsExtended = "1.7.8"
-ui = "1.9.4"
-uiTestJunit4Accessibility = "1.10.0"
-uiTestManifest = "1.9.0-alpha03"
-material = "1.13.0"
-appcompat = "1.7.1"
-constraintlayout = "2.2.1"
-navigationFragmentKtx = "2.9.7"
-navigationUiKtx = "2.9.7"
+ui = "1.13.0"
+uiTestJunit4Accessibility = "1.13.0"
+uiTestManifest = "1.13.0"
+material = "1.14.0"
+appcompat = "1.8.0"
+constraintlayout = "2.2.2"
+navigationFragmentKtx = "2.10.2"
+navigationUiKtx = "2.10.2"
 
 appstate = "1.0.0-SNAPSHOT"
 locationbuttonCompose = "1.0.0-alpha01"
-
+webx ="1.0.0-alpha01"
 
 [libraries]
 androidx-compose-material-icons-extended = { module = "androidx.compose.material:material-icons-extended", version.ref = "materialIconsExtended" }
@@ -58,7 +58,7 @@ androidx-appstate-transform = { module = "androidx.appstate:appstate-transform",
 # DataStore integration for AppState
 androidx-appstate-datastore = { module = "androidx.appstate:appstate-datastore", version.ref = "appstate" }
 androidx-locationbutton-compose = { group = "androidx.core.locationbutton", name = "locationbutton-compose", version.ref = "locationbuttonCompose" }
-
+androidx-web ={ group = "androidx.web", name = "web", version.ref="webx" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }

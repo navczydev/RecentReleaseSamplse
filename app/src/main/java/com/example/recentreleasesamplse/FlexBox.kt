@@ -1,3 +1,4 @@
+/*
 
 package com.example.recentreleasesamplse
 
@@ -204,3 +205,4 @@ private fun randomColor(): Color {
         blue = random.nextInt(256)
     )
 }
+*/

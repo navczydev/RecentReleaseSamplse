@@ -37,6 +37,14 @@ android {
         compose = true
         viewBinding = true
     }
+
+    composeCompiler {
+        reportsDestination =
+            layout.buildDirectory.dir("compose_compiler")
+
+        metricsDestination =
+            layout.buildDirectory.dir("compose_compiler")
+    }
 }
 
 kotlin {
@@ -44,23 +52,27 @@ kotlin {
 }
 
 dependencies {
-
+    implementation(libs.androidx.web)
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(libs.androidx.activity.compose)
 //    implementation("androidx.compose.foundation:foundation")
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.locationbutton.compose)
-    implementation(libs.androidx.ui)
+//    implementation(libs.androidx.ui)
+    implementation(libs.androidx.compose.ui)
     implementation(libs.androidx.ui.graphics)
     implementation(libs.androidx.ui.tooling.preview)
     // For apps using Compose
     implementation("androidx.photopicker:photopicker-compose:1.0.0-alpha02")
-    implementation("androidx.compose.foundation:foundation:1.13.0-alpha03")
-    implementation(libs.androidx.compose.ui)
+//    implementation("androidx.compose.foundation:foundation:1.13.0-alpha03")
+//    implementation("androidx.compose.foundation:foundation:1.12.1")
+    implementation("androidx.compose.foundation:foundation:1.13.0-beta01")
+    implementation("androidx.compose.runtime:runtime:1.12.1") // Crucial for skipping logic
+
+//    implementation(libs.androidx.compose.ui)
     implementation(libs.androidx.lifecycle.viewmodel.compose)
     implementation(libs.androidx.compose.material.icons.extended)
-//    implementation(libs.androidx.material3)
     implementation(libs.androidx.compose.material3.android)
     implementation(libs.material)
     implementation(libs.androidx.appcompat)
