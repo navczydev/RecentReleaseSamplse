@@ -74,7 +74,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 
-class MainActivity : ComponentActivity() {
+class MainActivity1 : ComponentActivity() {
     private val TAG = "MainActivity"
 
     @OptIn(ExperimentalPhotoPickerComposeApi::class, ExperimentalMaterial3Api::class)
@@ -103,7 +103,8 @@ class MainActivity : ComponentActivity() {
                         .padding(top = 16.dp)
                 ) {
 //                    LegacyGoogleWebScreen()
-                    WebScreen()
+//                    WebScreen()
+                    AppContent()
 
                 }
                 /* Column(modifier = Modifier

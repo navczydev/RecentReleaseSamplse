@@ -9,7 +9,7 @@ android {
     namespace = "com.example.recentreleasesamplse"
     compileSdk = 37
 //    compileSdkExtension = 1 // This unlocks the 37.1 APIs required by Compose
-    compileSdkMinor = 1
+    compileSdkMinor = 2
 
 //    compileSdkPreview = "CinnamonBun"
 
@@ -53,6 +53,8 @@ kotlin {
 
 dependencies {
     implementation(libs.androidx.web)
+    implementation("androidx.web:web-compose:1.0.0-alpha02")
+
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(libs.androidx.activity.compose)
@@ -67,7 +69,7 @@ dependencies {
     implementation("androidx.photopicker:photopicker-compose:1.0.0-alpha02")
 //    implementation("androidx.compose.foundation:foundation:1.13.0-alpha03")
 //    implementation("androidx.compose.foundation:foundation:1.12.1")
-    implementation("androidx.compose.foundation:foundation:1.13.0-beta01")
+    implementation("androidx.compose.foundation:foundation:1.14.0-alpha03")
     implementation("androidx.compose.runtime:runtime:1.12.1") // Crucial for skipping logic
 
 //    implementation(libs.androidx.compose.ui)
